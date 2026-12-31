@@ -27,6 +27,15 @@ jobs:
           hugo-version: 'latest' # 或者指定你的版本，如 '0.120.4'
           extended: true # 安装 extended 版本
 
+      - name: Install Dart Sass
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-linux-x64.tar.gz -o sass.tar.gz
+          echo "984ea3cd59de90485452afba0676abcce7e7bc218c37257c81271fa7e34cd268  sass.tar.gz" | sha256sum -c -
+          tar -xzf sass.tar.gz
+          ./dart-sass/sass --version
+          echo "$PWD/dart-sass" >> "$GITHUB_PATH"
+
       # 步骤3: 构建 Hugo 网站
       # 注意：baseURL 必须是你的 GitHub Pages 地址
       - name: Build
